@@ -1,0 +1,37 @@
+{
+  "name": "hotel-rate-comparator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "npm run build:server && node build/server/dev.js",
+    "frontend": "vite",
+    "backend": "npm run build:server && node build/server/backend.js",
+    "worker": "npm run build:server && node build/server/worker.js",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build": "npm run build:server && tsc -p tsconfig.json && vite build",
+    "test:unit": "node --test tests/unit.test.ts tests/http.test.ts",
+    "test:workflow": "npm run build:server && node --test build/tests/workflow.test.js",
+    "test": "npm run test:unit && npm run test:workflow"
+  },
+  "dependencies": {
+    "@temporalio/activity": "1.24.0",
+    "@temporalio/client": "1.24.0",
+    "@temporalio/common": "1.24.0",
+    "@temporalio/worker": "1.24.0",
+    "@temporalio/workflow": "1.24.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@temporalio/testing": "1.24.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "5.9.3",
+    "vite": "^8.0.16"
+  }
+}

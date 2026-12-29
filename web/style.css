@@ -1,0 +1,115 @@
+*{box-sizing:border-box}
+:root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#153d3a;background:#fdfcf8;--teal:#10665a;--line:#dfe5dd;--muted:#5d716e}
+body,h1,h2,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:none;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+button:disabled,select:disabled{cursor:wait}
+button:focus-visible,label:focus-within{outline:3px solid #df9146;outline-offset:4px}
+svg{flex-shrink:0}
+.wrap{width:min(1136px,89%);margin-inline:auto}
+header{background:#fffdf9;border-bottom:1px solid #163e3512}
+nav,.brand,.mode,.help,.winner,.feedback,.row,.cards span,.eyebrow{display:flex;align-items:center}
+nav{height:82px;gap:32px}
+.brand{font:bold 32px Georgia,serif;letter-spacing:-1.5px;gap:9px;margin-right:auto}
+.brand img{width:38px}
+.help,.mode{font-size:14px;font-weight:600}
+.mode{border:1px solid #cad8ce;background:#fff;border-radius:100px;gap:9px;padding:11px 16px;position:relative;max-width:45%}
+.mode span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mode select{position:absolute;inset:0;width:100%;opacity:0}
+.mode svg,.help svg{width:17px;height:17px}
+.mode:hover,.help:hover,.feedback button:hover{color:var(--teal)}
+.hero{background:linear-gradient(110deg,#f9f3e6 16%,#fff0d6 68%,#f7e4cc);overflow:hidden}
+.landscape{position:relative;display:flex;align-items:center;min-height:310px;padding-bottom:38px}
+.landscape .scene{width:69%;position:absolute;right:-7%;bottom:0;mask-image:linear-gradient(to right,transparent 1%,black 28%)}
+.copy{z-index:1}
+h1,h2,.amount strong{font:normal 36px/1.12 Georgia,"Times New Roman",serif;letter-spacing:-1px}
+h1{font-size:clamp(46px,5.3vw,78px);letter-spacing:-.05em}
+em{color:var(--teal)}
+p{line-height:1.6;color:var(--muted)}
+.copy p{margin-top:16px;font-size:17px;color:#445f59}
+.body{position:relative;margin-top:-46px}
+form,.results,.feedback,.cards button,dialog{background:#fff;border:1px solid var(--line);border-radius:18px}
+form{display:grid;grid-template-columns:1.25fr 1fr 1fr auto;gap:0;align-items:center;padding:21px 22px 21px 0;box-shadow:0 11px 32px #24493a10,0 3px 8px #24493a06}
+form label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px 11px;align-items:center;padding:0 clamp(13px,2.05vw,30px);min-width:0}
+form label+label{border-left:1px solid var(--line)}
+form label span{font-size:13px;font-weight:600;color:var(--muted)}
+form label svg{color:var(--teal);align-self:start;grid-row:span 2;width:22px;height:22px}
+input{border:0;outline:0;background:transparent;min-width:0;width:100%;font-weight:600;font-size:16px;padding:0;height:24px}
+input::placeholder{color:#83918b;font-weight:400}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
+.primary{border-radius:12px;background:var(--teal);font-weight:600;color:white;height:59px;padding:0 26px;transition:background .2s}
+.primary:hover{background:#0a5147}
+.destinations,.results,.feedback,.error{margin-top:46px}
+.destinations h2{font-size:31px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:21px;margin-top:23px}
+.cards button{display:block;text-align:left;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.cards div{height:clamp(126px,11.6vw,162px);overflow:hidden}
+.cards .scene{display:block;width:100%;height:100%}
+.cards span{justify-content:space-between;padding:16px 19px 18px;font-size:19px;font-weight:600}
+.cards svg:not(.scene){color:var(--teal)}
+.cards button:hover{transform:translateY(-4px);box-shadow:0 8px 24px #23493b15}
+footer{margin-top:54px;border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:13px}
+.results,.feedback{padding:28px 34px}
+.winner,.row{justify-content:space-between;gap:18px}
+.eyebrow{gap:6px;color:var(--teal);font-size:14px;font-weight:700}
+.winner h2{margin:8px 0}
+.amount{text-align:right;flex-shrink:0}
+.amount strong{font-size:42px}
+.notice{margin:20px 0 12px;background:#edf6ee;padding:10px 15px;color:#145948;border-radius:8px}
+.row{border-bottom:1px solid var(--line);padding:16px 0;font-size:15px}
+.row span{margin-right:auto;color:var(--muted)}
+.results small{display:block;color:var(--muted);margin-top:22px;overflow-wrap:anywhere}
+.feedback{gap:14px}
+.feedback button{margin-left:auto;font-weight:600;text-decoration:underline}
+.spinner{height:20px;width:20px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .75s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.error{color:#a53e22}
+dialog{width:min(460px,90vw);padding:32px;color:inherit}
+dialog::backdrop{background:#12362e70}
+dialog p{margin-top:18px}
+.close{position:absolute;top:20px;right:20px}
+@media(max-width:1010px){
+  .wrap{width:92%}
+  .landscape{min-height:280px}
+  .copy p{max-width:340px}
+  form{grid-template-columns:1.05fr 1fr 1fr;padding:20px;gap:20px 0}
+  .primary{grid-column:1/-1;height:50px}
+  .cards{gap:14px}
+  .cards span{padding:15px}
+}
+@media(max-width:740px){
+  .wrap{width:90%}
+  nav{height:68px;gap:12px}
+  .brand{font-size:25px;gap:5px}
+  .brand img{width:30px}
+  .mode{font-size:12px;gap:5px;padding:9px 10px}
+  .help{font-size:0;gap:0}
+  .help svg{width:20px;height:20px}
+  .landscape{display:block;min-height:300px;padding-top:30px}
+  .landscape .scene{width:94%;max-width:470px;right:-8%;bottom:8px}
+  .copy{position:relative}
+  .copy p{font-size:15px;margin-top:8px;max-width:295px}
+  h1{font-size:clamp(35px,9vw,48px)}
+  form{grid-template-columns:1fr 1fr;padding:17px;gap:15px 10px}
+  form label:first-child{grid-column:1/-1;padding-bottom:13px;border-bottom:1px solid var(--line)}
+  form label,form label+label{padding:0;border:0;gap:5px;grid-template-columns:19px minmax(0,1fr)}
+  form label svg{width:17px;height:17px;grid-row:auto}
+  input{font-size:16px;grid-column:1/-1}
+  .destinations,.results,.feedback,.error{margin-top:30px}
+  .destinations h2,h2{font-size:27px}
+  .cards{grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+  .cards div{height:103px}
+  .cards span{font-size:16px;padding:13px}
+  .cards button{border-radius:14px}
+  .results,.feedback{padding:19px}
+  .winner{align-items:flex-start;flex-direction:column}
+  .amount{text-align:left}
+  .amount strong{font-size:33px}
+  .row{flex-wrap:wrap;gap:5px}
+  .row span{order:3;width:100%}
+  .feedback{font-size:14px}
+  footer{margin-top:30px}
+}
+@media(max-width:390px){.help{display:none}input[type=date]{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
