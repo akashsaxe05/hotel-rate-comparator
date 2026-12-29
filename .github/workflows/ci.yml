@@ -10,11 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
       - run: npm install --no-audit --no-fund
+      - name: Record resolved dependencies for the initial lockfile
+        run: |
+          echo "::group::Dependency versions"
+          cat package-lock.json
+          echo "::endgroup::"
       - run: npm run build
       - run: npm run test:unit
       - run: npm run test:workflow
+      - run: npm run test:e2e

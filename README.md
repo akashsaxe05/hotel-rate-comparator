@@ -97,6 +97,7 @@ A successful response includes `best` with `hotelId`, `name`, `price` and `suppl
 | `npm run test:unit` | Comparison, data validation, supplier HTTP behavior, disconnect races and status mapping without Temporal |
 | `npm run test:workflow` | Real Temporal dev server, actual worker, HTTP requests and cancellation, using isolated ports |
 | `npm test` | Both test suites |
+| `npm run test:e2e` | Playwright on desktop and mobile viewports in Google Chrome. Requires Chrome and free ports 3000 and 5173. Starts the whole app automatically. |
 
 The workflow tests use wall-clock time to verify that the slow request actually stops. They observe supplier connections closing, count attempts, check the workflow's final status and confirm both requests were in flight before cancellation.
 
