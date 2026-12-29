@@ -14,12 +14,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - run: npm install --no-audit --no-fund
-      - name: Record resolved dependencies for the initial lockfile
-        run: |
-          echo "::group::Dependency versions"
-          cat package-lock.json
-          echo "::endgroup::"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
       - run: npm run build
       - run: npm run test:unit
       - run: npm run test:workflow

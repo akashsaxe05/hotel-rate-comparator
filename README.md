@@ -6,10 +6,12 @@ Search a city and compare the lowest total price from two simulated suppliers. A
 
 ## Run locally
 
-Use **Node.js 24 LTS** and npm. From the repository root run
+Use **Node.js 24 LTS** and npm.
 
 ```sh
-npm install
+git clone https://github.com/akashsaxe05/hotel-rate-comparator.git
+cd hotel-rate-comparator
+npm ci
 npm run dev
 ```
 
@@ -96,7 +98,7 @@ A successful response includes `best` with `hotelId`, `name`, `price` and `suppl
 | `npm run build` | Strict TypeScript checks, server compilation, Vite production build |
 | `npm run test:unit` | Comparison, data validation, supplier HTTP behavior, disconnect races and status mapping without Temporal |
 | `npm run test:workflow` | Real Temporal dev server, actual worker, HTTP requests and cancellation, using isolated ports |
-| `npm test` | Both test suites |
+| `npm test` | Unit, HTTP and workflow suites |
 | `npm run test:e2e` | Playwright on desktop and mobile viewports in Google Chrome. Requires Chrome and free ports 3000 and 5173. Starts the whole app automatically. |
 
 The workflow tests use wall-clock time to verify that the slow request actually stops. They observe supplier connections closing, count attempts, check the workflow's final status and confirm both requests were in flight before cancellation.
